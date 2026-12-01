@@ -11,3 +11,5 @@ Gemfile.lock
 # Ingore files created by npm
 node_modules
 package-lock.json
+# Private drafts (repo is public) - preview with: bundle exec jekyll serve --drafts
+_drafts/
