@@ -1,3 +1,12 @@
 <script src="{{ base_path }}/assets/js/main.min.js"></script>
 
+<script>
+  // Light/dark mode toggle (initial theme is set in head.html)
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+
 {% include analytics.html %}

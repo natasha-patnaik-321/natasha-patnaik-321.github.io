@@ -1,0 +1,161 @@
+/* ==========================================================================
+   LIGHT / DARK MODE TOGGLE
+   Theme is set on <html data-theme="light|dark"> by _includes/head.html
+   ========================================================================== */
+
+$dark-background   : #1b1d1f;
+$dark-surface      : #25282b;
+$dark-text         : #d3d6d9;
+$dark-muted        : #9aa0a6;
+$dark-border       : #3a3d40;
+
+/* Toggle button (top-right of the header) */
+
+.masthead__inner-wrap {
+  position: relative;
+}
+
+.masthead__menu {
+  padding-right: 2.5rem; // leave room for the toggle so the greedy nav measures correctly
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 50%;
+  right: 1em;
+  transform: translateY(-50%);
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: $masthead-link-color;
+  font-size: 1.1em;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    color: $masthead-link-color-hover;
+  }
+
+  .fa-sun {
+    display: none;
+  }
+}
+
+/* Dark mode overrides */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: $dark-background;
+
+  body {
+    background: $dark-background;
+    color: $dark-text;
+  }
+
+  .theme-toggle {
+    color: $dark-muted;
+
+    &:hover,
+    &:focus {
+      color: $dark-text;
+    }
+
+    .fa-moon { display: none; }
+    .fa-sun  { display: inline-block; }
+  }
+
+  /* header and navigation */
+  .masthead {
+    background: $dark-background;
+    border-bottom-color: $dark-border;
+  }
+
+  .greedy-nav {
+    background: $dark-background;
+
+    a {
+      color: $dark-muted;
+
+      &:hover {
+        color: $dark-text;
+      }
+    }
+
+    .hidden-links {
+      background: $dark-surface;
+      border-color: $dark-border;
+
+      a:hover {
+        color: $dark-text;
+        background: $dark-border;
+      }
+
+      &:before { border-color: $dark-border transparent; }
+      &:after  { border-color: $dark-surface transparent; }
+
+      li { border-bottom-color: $dark-border; }
+    }
+  }
+
+  .toc__menu a {
+    border-bottom-color: $dark-border;
+
+    &:hover {
+      color: $dark-text;
+      background: $dark-surface;
+    }
+  }
+
+  /* sidebar "Follow" dropdown on small screens */
+  .author__urls {
+    background: $dark-surface;
+    border-color: $dark-border;
+
+    &:before { border-color: $dark-border transparent; }
+    &:after  { border-color: $dark-surface transparent; }
+  }
+
+  @include breakpoint($large) {
+    .author__urls {
+      background: transparent;
+    }
+  }
+
+  /* footer */
+  .page__footer {
+    background-color: $dark-surface;
+    border-top-color: $dark-border;
+    color: $dark-muted;
+  }
+
+  /* content details */
+  hr {
+    border-top-color: $dark-border;
+  }
+
+  p > code,
+  a > code,
+  li > code,
+  figcaption > code,
+  td > code {
+    background: $dark-surface;
+    border-color: $dark-border;
+  }
+
+  figcaption a:hover {
+    color: $dark-text;
+    border-bottom-color: $dark-text;
+  }
+
+  table,
+  th,
+  td,
+  thead {
+    border-color: $dark-border;
+  }
+
+  thead {
+    background-color: $dark-surface;
+  }
+}
