@@ -182,6 +182,9 @@ exclude:
   - README
   - tmp
   - vendor
+  - venv
+  - cache
+  - .quarto
 keep_files:
   - .git
   - .svn

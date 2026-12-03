@@ -158,4 +158,51 @@ html[data-theme="dark"] {
   thead {
     background-color: $dark-surface;
   }
+
+  /* blog posts: figures and code stay light, shown as cards */
+  .page__content p > img {
+    padding: 0.5em;
+    background: #fff;
+    border-radius: $border-radius;
+  }
+
+  div.highlighter-rouge {
+    color: $text-color;          // code blocks keep their light background; keep untokenized text dark too
+  }
+
+  details > summary {
+    color: $dark-muted;
+  }
+
+  /* table of contents box */
+  .toc {
+    background-color: $dark-surface;
+    border-color: $dark-border;
+    box-shadow: none;
+  }
+
+  .toc__menu a {
+    color: $dark-muted;
+    border-bottom-color: $dark-border;
+
+    &:hover {
+      color: $dark-text;
+      background: $dark-background;
+    }
+  }
+}
+
+/* blog posts: collapsible code cells ("Show code") */
+.page__content details {
+  margin-bottom: 1em;
+
+  > summary {
+    color: $gray;
+    font-size: $type-size-6;
+    cursor: pointer;
+  }
+
+  &[open] > summary {
+    margin-bottom: 0.5em;
+  }
 }

@@ -13,3 +13,25 @@ node_modules
 package-lock.json
 # Private drafts (repo is public) - preview with: bundle exec jekyll serve --drafts
 _drafts/
+
+# Python virtual environment
+venv/
+
+# Notebook-generated data (repo is public): never commit embeddings, results tables, or caches
+cache/
+_notebooks/cache/
+*.npy
+*.npz
+*.csv
+*.tsv
+*.parquet
+*.pkl
+*.pt
+*.arrow
+
+# Quarto intermediates
+.quarto/
+_notebooks/*_files/
+_notebooks/*.md
+_notebooks/_render*
+__pycache__/
