@@ -1,8 +1,20 @@
 {% if post.read_time %}
-  {% assign words = post.content | strip_html | number_of_words %}
+  {% assign html = post.content %}
 {% elsif page.read_time %}
-  {% assign words = page.content | strip_html | number_of_words %}
+  {% assign html = page.content %}
 {% endif %}
+
+{% comment %}
+  Count only the prose: drop code blocks (<pre>...</pre>), which include code cells and their printed output.
+  The " " appended before splitting on </pre> keeps `last` from returning the code when a block ends the post.
+{% endcomment %}
+{% assign chunks = html | split: "<pre" %}
+{% assign prose = chunks.first %}
+{% for chunk in chunks offset: 1 %}
+  {% assign after_code = chunk | append: " " | split: "</pre>" | last %}
+  {% assign prose = prose | append: " " | append: after_code %}
+{% endfor %}
+{% assign words = prose | strip_html | number_of_words %}
 
 {% if site.words_per_minute %}
   {% if words < 180 %}
