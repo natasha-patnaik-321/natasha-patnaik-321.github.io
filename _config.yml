@@ -12,7 +12,7 @@ title                    : "Natasha Patnaik"
 title_separator          : "-"
 name                     : &name "Natasha Patnaik"
 description              : &description "Natasha Patnaik, PhD student at MIT Operations Research Center."
-url                      : "https://natasha-patnaik-321.github.io/" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url                      : "https://natasha-patnaik-321.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "natasha-patnaik-321.github.io"
 
